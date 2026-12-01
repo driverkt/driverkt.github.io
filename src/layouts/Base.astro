@@ -2,6 +2,10 @@
 import "../styles/typeset.css";
 import "../styles/fonts.css";
 import "../styles/site.css";
+// Palettes: Bottega is the default, inlined like the rest of the CSS;
+// Nomad Nights is an alternate stylesheet (Firefox: View → Page Style).
+import bottega from "../styles/palettes/bottega.css?raw";
+import nomadNights from "../styles/palettes/nomad-nights.css?url";
 import Nav from "../components/Nav.astro";
 import { site } from "../config";
 import { url } from "../lib/format";
@@ -38,6 +42,8 @@ const speculation = { prerender: [{ where: { href_matches: `${url("/")}*` }, eag
     <link rel="alternate" type="application/rss+xml" title={site.title} href={url("/rss.xml")} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <style is:inline title="Bottega" set:html={bottega}></style>
+    <link rel="alternate stylesheet" title="Nomad Nights" href={nomadNights} />
     <!-- MonoLisa: each stylesheet carries its fonts inline (about 400 KB
          compressed), so it is fetched early but applied without blocking the
          page. Text shows at once in a size-matched fallback, then switches. -->

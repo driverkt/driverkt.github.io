@@ -40,7 +40,9 @@ the tag pages.
 
 Maths: `$inline$` and `$$display$$` become native MathML at build time.
 Typesetting (`src/lib/rehype-typeset.mjs`) adds hard spaces and `<abbr>`
-around acronyms at build time; wrap anything to leave alone in
+around acronyms at build time. Inline code that is just a color
+(`` `#4e89ae` ``, `` `oklch(48% 0.08 238)` ``) gets a small swatch
+(`src/lib/color-swatch.mjs`); wrap anything to leave alone in
 `class="notypeset"`.
 
 ## CV
@@ -66,8 +68,9 @@ python3 scripts/minify-font-css.py monolisacode-webfont.css public/fonts/monolis
 
 ## Look
 
-- **Colours:** `src/styles/palettes/`. Change the `@import` at the top of
-  `src/styles/site.css` to switch palette.
+- **Colors:** `src/styles/palettes/`. Bottega is the default; Nomad Nights
+  is an alternate stylesheet that Firefox users can pick from View → Page
+  Style. Both are loaded in `src/layouts/Base.astro`.
 - **Type:** `src/styles/fonts.css` (letter variants, fallbacks, grade).
 - **Typography rules** (measure, rhythm, scale): `src/styles/typeset.css`.
 

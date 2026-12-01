@@ -47,31 +47,42 @@ Loaded in this order by `src/layouts/Base.astro`. Keep them decoupled.
 
 | File | Contains | Must not contain |
 |---|---|---|
-| `src/styles/typeset.css` | The webtypography.net reset and typography, in `@layer reset, typography` | Colour values or site fonts. Colours are read from `--ink`, `--paper`, `--link`, `--muted`, `--rule` with system-colour fallbacks (`CanvasText`, `Canvas`, …); the only face named is the guide's default serif stack |
-| `src/styles/fonts.css` | Everything MonoLisa: families, metric-matched fallbacks, OpenType features, the GRAD axis | Colour or layout |
-| `src/styles/site.css` | Layout, components and colour (unlayered, so it overrides `typeset.css` without specificity fights); imports one palette | Font families or features |
+| `src/styles/typeset.css` | The webtypography.net reset and typography, in `@layer reset, typography` | Color values or site fonts. Colors are read from `--ink`, `--paper`, `--link`, `--muted`, `--rule` with system-color fallbacks (`CanvasText`, `Canvas`, …); the only face named is the guide's default serif stack |
+| `src/styles/fonts.css` | Everything MonoLisa: families, metric-matched fallbacks, OpenType features, the GRAD axis | Color or layout |
+| `src/styles/site.css` | Layout, components and color (unlayered, so it overrides `typeset.css` without specificity fights); imports one palette | Font families or features |
+
+`typeset.css` keeps British spelling (colour), like the guide; everything
+else uses American spelling (color).
 
 Limit audits and rewrites to the blog layers (`fonts.css`, `site.css`,
 templates). Change `typeset.css` only where the site genuinely needs it.
 
-### Colour
+### Color
 
-- The palette lives in `src/styles/palettes/` and is chosen by the
-  `@import` at the top of `site.css`. A palette defines five properties:
-  `--paper`, `--ink`, `--muted`, `--accent` (headings) and `--link`, each a
-  `light-dark()` pair. Everything else (`--rule`, `--tint`, the nav rule)
-  is mixed from those.
-- Current palette: **Nomad Nights** (colorschemer.com): steel blue, coral,
-  orange, blush. `parchment-teal.css` is the previous one, kept for
-  reference.
-- Palette rules the owner asked for: colours are mathematically related
+- Palettes live in `src/styles/palettes/`. Each defines `--paper`,
+  `--ink`, `--muted`, `--accent` (headings) and `--link` as `light-dark()`
+  pairs, plus the `--code-*` colors of the code panel. Everything else
+  (`--rule`, `--tint`, the nav rule) is mixed from those.
+- Default palette: **Bottega** (github.com/driverkt/bottega, the owner's
+  own theme). Each earlier site color was swapped for its nearest Bottega
+  color; Bottega is dark-only, so light mode keeps the accents' hue and
+  chroma and solves lightness. `Base.astro` inlines it as
+  `<style title="Bottega">`.
+- **Nomad Nights** (colorschemer.com) is kept as an alternate stylesheet,
+  `<link rel="alternate stylesheet" title="Nomad Nights">`, which only
+  Firefox lets readers choose (View → Page Style). The default sheet needs
+  its title, or Firefox's menu can't switch back to it.
+  `parchment-teal.css` is an older palette, kept for reference and not
+  loaded.
+- Palette rules the owner asked for: colors are mathematically related
   (keep each swatch's OKLCH hue and chroma, solve only lightness for
   contrast); the light page is near-white with a faint tan that is the
   heading blue's complement (hue + 180°); headings and links must differ
   clearly. Contrast floors: body text 13:1, headings 6:1, muted 5.5:1,
   links 4.6:1 (WCAG AA is 4.5:1).
-- Code blocks are always dark Tokyo Night Storm panels, in both modes.
-  Matching the page palette to the code theme was tried and dropped.
+- Code blocks are always dark panels, in both modes. Shiki renders two
+  themes (`astro.config.mjs`): Bottega inline, Tokyo Night Storm as
+  `--shiki-tokyo` properties, which `nomad-nights.css` switches to.
 
 ### Fonts
 
@@ -100,6 +111,9 @@ rehype plugins don't apply. The site's plugins are written for Sätteri:
 
 - `src/lib/rehype-typeset.mjs`: hard spaces, initials and `<abbr>`
   around acronyms (§2.4.6, §2.1.5, §3.2.2). `class="notypeset"` opts out.
+- `src/lib/color-swatch.mjs`: a swatch inside inline code that is only a
+  color (not from the guide; styled by `.swatch` in `site.css`), kept
+  separate so `rehype-typeset.mjs` stays close to typeset.js.
 - `src/lib/math.mjs`: `$…$` and `$$…$$` to native MathML via Temml.
 - `src/lib/code-blocks.mjs`: Shiki transformer that wraps code in a panel
   with a title or language header; `Base.astro` adds copy buttons only on

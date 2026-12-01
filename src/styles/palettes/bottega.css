@@ -1,0 +1,29 @@
+/* Bottega, from github.com/driverkt/bottega: the default palette.
+
+   Dark mode uses Bottega's own colors. Bottega is dark-only, so light mode
+   keeps the nearest accent's OKLCH hue and chroma and solves lightness for
+   contrast against the page (headings 6:1, links 4.6:1), and the light
+   page is a near-white at Bottega's neutral hue (244). Code blocks use
+   Bottega's syntax theme (src/themes/bottega.json) on its background. */
+
+:root {
+  --paper: light-dark(oklch(98.5% 0.006 244deg), #0b1822); /* –, bg */
+  --ink: light-dark(#1d2730, #d2e0ec); /* bg_highlight, fg_bright */
+  --muted: light-dark(#47525c, #99a6b1); /* border, fg_muted */
+  --accent: light-dark(oklch(48.9% 0.119 248.9deg), #77bcff); /* blue */
+  --link: light-dark(oklch(57.4% 0.17 19.3deg), #fdab79); /* red, bright orange */
+
+  /* Code panels, the same in both modes. */
+  --code-bg: #0b1822; /* bg */
+  --code-border: #313c45; /* bg_elevated */
+  --code-head-bg: #1d2730; /* bg_highlight */
+  --code-head: #99a6b1; /* fg_muted */
+  --code-title: #b9c6d2; /* fg */
+  --code-hover: #d2e0ec; /* fg_bright */
+  --code-selection: rgb(119 188 255 / 33%); /* blue */
+}
+
+/* Shiki keeps the theme's italics in a custom property. */
+.astro-code span {
+  font-style: var(--shiki-bottega-font-style, inherit);
+}

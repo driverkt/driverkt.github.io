@@ -1,7 +1,11 @@
-/* Nomad Nights, from colorschemer.com/schemes/nomad-nights
+/* Nomad Nights, from colorschemer.com/schemes/nomad-nights: the alternate
+   palette, offered as "Nomad Nights" in Firefox's View → Page Style menu.
+   Code blocks switch to Tokyo Night Storm.
+
+   Palette
    (#4e89ae steel blue, #ed6663 coral, #ffa372 orange, #eee5e9 blush white).
 
-   Each colour keeps its swatch's hue and chroma; only lightness was solved
+   Each color keeps its swatch's hue and chroma; only lightness was solved
    to hit a contrast against the page (WCAG; 4.5:1 is the minimum for text):
    text 13:1, headings 6:1, muted 5.5:1, links 4.6:1 in light mode.
    The light page is the steel blue's complement (hue + 180°), a faint tan.
@@ -18,4 +22,28 @@
   --muted: light-dark(oklch(50.7% 0.020 var(--hue-blue)), oklch(65.2% 0.012 var(--hue-blush)));
   --accent: light-dark(oklch(48.4% 0.084 var(--hue-blue)), oklch(67.0% 0.084 var(--hue-blue)));
   --link: light-dark(oklch(57.0% 0.168 var(--hue-coral)), oklch(79.8% 0.127 var(--hue-orange)));
+
+  /* Code panels: Tokyo Night Storm. */
+  --code-bg: #24283b;
+  --code-border: #1b1e2e;
+  --code-head-bg: #1f2335;
+  --code-head: #7982a9;
+  --code-title: #a9b1d6;
+  --code-hover: #c0caf5;
+  --code-selection: #364a82;
+}
+
+/* Shiki writes Bottega's colors inline and Tokyo Night Storm's as custom
+   properties (--shiki-tokyo); overriding inline styles needs !important. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-tokyo) !important;
+}
+
+.astro-code {
+  background-color: var(--shiki-tokyo-bg) !important;
+}
+
+.astro-code span {
+  font-style: var(--shiki-tokyo-font-style, inherit);
 }

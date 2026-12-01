@@ -3,7 +3,9 @@ import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 import { mathml } from "./src/lib/math.mjs";
 import { typeset } from "./src/lib/rehype-typeset.mjs";
+import { colorSwatch } from "./src/lib/color-swatch.mjs";
 import { codeBlocks } from "./src/lib/code-blocks.mjs";
+import bottega from "./src/themes/bottega.json" with { type: "json" };
 import tokyoNightStorm from "./src/themes/tokyo-night-storm.json" with { type: "json" };
 
 export default defineConfig({
@@ -17,9 +19,12 @@ export default defineConfig({
   build: { inlineStylesheets: "always" },
   markdown: {
     shikiConfig: {
-      // Tokyo Night Storm (MIT, enkia/tokyo-night-vscode-theme), in light
-      // and dark mode alike: code blocks are always dark panels.
-      theme: tokyoNightStorm,
+      // Bottega (github.com/driverkt/bottega) by default, written inline;
+      // Tokyo Night Storm (MIT, enkia/tokyo-night-vscode-theme) as
+      // --shiki-tokyo properties for the Nomad Nights alternate stylesheet.
+      // Code blocks are dark panels in light and dark mode alike.
+      themes: { bottega, tokyo: tokyoNightStorm },
+      defaultColor: "bottega",
       transformers: [codeBlocks],
     },
     processor: satteri({
@@ -27,7 +32,7 @@ export default defineConfig({
       // $…$ and $$…$$ become native MathML: no maths CSS or fonts to ship.
       mdastPlugins: [mathml],
       // webtypography.net §2.4.6, §2.1.5, §3.2.2 at build time.
-      hastPlugins: [typeset],
+      hastPlugins: [typeset, colorSwatch],
     }),
   },
 });
