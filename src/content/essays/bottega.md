@@ -10,6 +10,7 @@ tags: [themes, color, devkit]
 
 I've long toyed around with the idea of creating a custom theme that I can use across my editors and development tooling. I finally took the plunge, and [Bottega](https://en.wiktionary.org/wiki/bottega) theme was born!
 
+<br/>
 
 ![Bottega's Palette](https://github.com/driverkt/bottega/raw/refs/heads/main/docs/palette.svg)
 
